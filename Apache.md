@@ -124,6 +124,92 @@ yasu@hblamp:~$
 >ビルドシステムが PCRE ビルドによってインストールされた pcre-config スクリプトを見つけられない場合、 --with-pcre パラメータを使用してスクリプトを指定してください。<br>
 >プラットフォームによっては、インストールした PCRE に対して httpd がビルドできるように、対応する -dev パッケージをインストールしなければならない場合があります。<br>
 
+```
+yasu@hblamp:~$ wget https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.39/pcre2-10.39.tar.gz
+
+yasu@hblamp:~$ sudo tar -zxvf pcre2-10.39.tar.gz
+
+yasu@hblamp:~$ cd pcre2-10.39
+yasu@hblamp:~/pcre2-10.39$
+
+yasu@hblamp:~/pcre2-10.39$ sudo make
+sudo: make: command not found
+yasu@hblamp:~/pcre2-10.39$
+
+yasu@hblamp:~/pcre2-10.39$ sudo apt update
+
+yasu@hblamp:~/pcre2-10.39$ sudo apt -y install make
+
+yasu@hblamp:~/pcre2-10.39$ sudo apt list -a make
+Listing... Done
+make/jammy,now 4.3-4.1build1 amd64 [installed]
+
+yasu@hblamp:~/pcre2-10.39$
+
+yasu@hblamp:~/pcre2-10.39$ sudo make -version
+GNU Make 4.3
+Built for x86_64-pc-linux-gnu
+Copyright (C) 1988-2020 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+yasu@hblamp:~/pcre2-10.39$
+
+yasu@hblamp:~/pcre2-10.39$ sudo ./configure
+checking for a BSD-compatible install... /usr/bin/install -c
+checking whether build environment is sane... yes
+checking for a race-free mkdir -p... /usr/bin/mkdir -p
+checking for gawk... gawk
+checking whether make sets $(MAKE)... yes
+checking whether make supports nested variables... yes
+checking whether make supports nested variables... (cached) yes
+checking for gcc... no
+checking for cc... no
+checking for cl.exe... no
+checking for clang... no
+configure: error: in `/home/yasu/pcre2-10.39':
+configure: error: no acceptable C compiler found in $PATH
+See `config.log' for more details
+yasu@hblamp:~/pcre2-10.39$
+
+yasu@hblamp:~/pcre2-10.39$ sudo apt install gcc
+
+yasu@hblamp:~/pcre2-10.39$ sudo ./configure
+
+yasu@hblamp:~/pcre2-10.39$ sudo make
+
+yasu@hblamp:~/pcre2-10.39$ sudo make install
+
+yasu@hblamp:~/pcre2-10.39$ sudo pcre2test -C
+pcre2test: error while loading shared libraries: libpcre2-posix.so.3: cannot open shared object file: No such file or directory
+yasu@hblamp:~/pcre2-10.39$ sudo find / -name libpcre2-posix.so.*
+/home/yasu/pcre2-10.39/.libs/libpcre2-posix.so.3.0.1T
+/home/yasu/pcre2-10.39/.libs/libpcre2-posix.so.3.0.1
+/home/yasu/pcre2-10.39/.libs/libpcre2-posix.so.3
+/usr/local/lib/libpcre2-posix.so.3.0.1
+/usr/local/lib/libpcre2-posix.so.3
+yasu@hblamp:~/pcre2-10.39$
+
+yasu@hblamp:~$ sudo ln -s /home/yasu/pcre2-10.39/.libs/libpcre2-posix.so.3 /lib
+yasu@hblamp:~$ sudo pcre2test -C
+PCRE2 version 10.39 2021-10-29
+Compiled with
+  8-bit support
+  16-bit support
+  32-bit support
+  UTF and UCP support (Unicode version 14.0.0)
+  Just-in-time compiler support: x86 64bit (little endian + unaligned)
+  Default newline sequence is LF
+  \R matches all Unicode newlines
+  \C is supported
+  Internal link size = 2
+  Parentheses nest limit = 250
+  Default heap limit = 20000000 kibibytes
+  Default match limit = 10000000
+  Default depth limit = 10000000
+  pcre2test has neither libreadline nor libedit support
+yasu@hblamp:~$
+
 >ディスクの空き容量<br>
 >少なくとも 50 MB の一時的な空きディスクスペースがあることを確認してください。インストール後、サーバーは約10MBのディスクスペースを占有しています。<br>
 >実際に必要なディスク容量は、選択した設定オプション、サードパーティモジュール、そしてもちろん、サーバー上にあるウェブサイトやサイトのサイズによって大きく異なります。<br>
