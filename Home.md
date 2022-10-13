@@ -7,3 +7,38 @@
 > * PHP 7.4.13  
 > * WordPress 5.5.3
 
+## vmware fusion
+https://jp.ubuntu.com/download<br>
+からisoイメージをダウンロードして<br>
+追加　　新規作成　　ディスクまたはイメージからを選択してダウンロードしてきたisoイメージをドラッグアンドドロップ<br>
+起動するとインストールが始まる<br>
+キーボード選択とopensshのインストールにチェックを入れた以外はそのまま続けるを選択してひとまず完了<br>
+メモリは4096 ディスク容量は50G
+
+```
+yasu@hblamp:~$ cat /proc/meminfo | egrep -i total
+MemTotal:        3983140 kB
+SwapTotal:       3984380 kB
+VmallocTotal:   34359738367 kB
+HugePages_Total:       0
+yasu@hblamp:~$
+
+yasu@hblamp:~$ df -h
+Filesystem                         Size  Used Avail Use% Mounted on
+tmpfs                              389M  1.6M  388M   1% /run
+/dev/mapper/ubuntu--vg-ubuntu--lv   24G  6.5G   16G  29% /
+tmpfs                              1.9G     0  1.9G   0% /dev/shm
+tmpfs                              5.0M     0  5.0M   0% /run/lock
+/dev/sda2                          2.0G  127M  1.7G   7% /boot
+tmpfs                              389M  4.0K  389M   1% /run/user/1000
+yasu@hblamp:~$
+
+yasu@hblamp:~$ cat /etc/os-release | egrep -i NAME
+PRETTY_NAME="Ubuntu 22.04.1 LTS"
+NAME="Ubuntu"
+VERSION_CODENAME=jammy
+UBUNTU_CODENAME=jammy
+yasu@hblamp:~$
+```
+
+
