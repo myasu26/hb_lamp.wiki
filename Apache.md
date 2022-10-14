@@ -190,7 +190,12 @@ yasu@hblamp:~/pcre2-10.39$ sudo find / -name libpcre2-posix.so.*
 /usr/local/lib/libpcre2-posix.so.3
 yasu@hblamp:~/pcre2-10.39$
 
-yasu@hblamp:~$ sudo ln -s /home/yasu/pcre2-10.39/.libs/libpcre2-posix.so.3 /lib
+yasu@hblamp:~$ sudo ln -fs /usr/local/lib/libpcre2-posix.so.3 /lib
+
+yasu@hblamp:~$ ls /lib | grep posix
+libpcre2-posix.so.3
+yasu@hblamp:~$
+
 yasu@hblamp:~$ sudo pcre2test -C
 PCRE2 version 10.39 2021-10-29
 Compiled with
