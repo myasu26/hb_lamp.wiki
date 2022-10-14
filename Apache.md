@@ -215,6 +215,15 @@ Compiled with
   pcre2test has neither libreadline nor libedit support
 yasu@hblamp:~$
 
+yasu@hblamp:~$ sudo ldconfig -p | grep /usr/local/lib
+	libpcre2-8.so.0 (libc6,x86-64) => /usr/local/lib/libpcre2-8.so.0
+	libpcre2-8.so (libc6,x86-64) => /usr/local/lib/libpcre2-8.so
+	libpcre2-posix.so.3 (libc6,x86-64) => /usr/local/lib/libpcre2-posix.so.3
+	libpcre2-posix.so (libc6,x86-64) => /usr/local/lib/libpcre2-posix.so
+yasu@hblamp:~$
+
+```
+
 >ディスクの空き容量<br>
 >少なくとも 50 MB の一時的な空きディスクスペースがあることを確認してください。インストール後、サーバーは約10MBのディスクスペースを占有しています。<br>
 >実際に必要なディスク容量は、選択した設定オプション、サードパーティモジュール、そしてもちろん、サーバー上にあるウェブサイトやサイトのサイズによって大きく異なります。<br>
