@@ -242,12 +242,30 @@ yasu@hblamp:~$
 >ANSI-Cコンパイラとビルドシステム<br>
 >ANSI-Cコンパイラーがインストールされていることを確認してください。Free Software Foundation (FSF) の GNU C compiler (GCC) をお勧めします。<br>
 >GCCがない場合は、少なくともベンダーのコンパイラがANSIに準拠していることを確認してください。また、PATHにはmakeのような基本的なビルドツールが含まれている必要があります。<br>
+```
+yasu@hblamp:~$ sudo gcc --version
+gcc (Ubuntu 11.2.0-19ubuntu1) 11.2.0
+Copyright (C) 2021 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 
+yasu@hblamp:~$
+```
 >正確な時間管理<br>
 >HTTPプロトコルの要素は、一日の時間として表現されます。そこで、あなたのシステムに何らかの時刻同期機能を設定することを検討する必要があります。<br>
 >通常、この目的のためには、ネットワークタイムプロトコル(NTP)をベースとしたntpdateやxntpdプログラムが使用されます。<br>
 >NTPソフトウェアとパブリックタイムサーバーについての詳細は、NTPホームページをご覧ください。<br>
-
+```
+yasu@hblamp:~$ sudo timedatectl status
+               Local time: Fri 2022-10-14 06:49:16 UTC
+           Universal time: Fri 2022-10-14 06:49:16 UTC
+                 RTC time: Fri 2022-10-14 06:49:16
+                Time zone: Etc/UTC (UTC, +0000)
+System clock synchronized: yes
+              NTP service: active
+          RTC in local TZ: no
+yasu@hblamp:~$
+```
 >Perl 5 [オプション] (英語)<br>
 >apxs や dbmmanage などのサポートスクリプト（Perl で書かれています）には Perl 5 インタプリタが必要です（バージョン 5.003 以降で十分です）。<br>
 >configure スクリプトで Perl 5 インタプリタが見つからない場合、該当するサポートスクリプトを使用することはできません。もちろん、Apache httpd のビルドと使用は可能です。
