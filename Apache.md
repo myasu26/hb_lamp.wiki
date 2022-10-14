@@ -227,6 +227,17 @@ yasu@hblamp:~$
 >ディスクの空き容量<br>
 >少なくとも 50 MB の一時的な空きディスクスペースがあることを確認してください。インストール後、サーバーは約10MBのディスクスペースを占有しています。<br>
 >実際に必要なディスク容量は、選択した設定オプション、サードパーティモジュール、そしてもちろん、サーバー上にあるウェブサイトやサイトのサイズによって大きく異なります。<br>
+```
+yasu@hblamp:~$ df -h
+Filesystem                         Size  Used Avail Use% Mounted on
+tmpfs                              389M  1.6M  388M   1% /run
+/dev/mapper/ubuntu--vg-ubuntu--lv   24G  6.9G   16G  31% /
+tmpfs                              1.9G     0  1.9G   0% /dev/shm
+tmpfs                              5.0M     0  5.0M   0% /run/lock
+/dev/sda2                          2.0G  127M  1.7G   7% /boot
+tmpfs                              389M  4.0K  389M   1% /run/user/1000
+yasu@hblamp:~$
+```
 
 >ANSI-Cコンパイラとビルドシステム<br>
 >ANSI-Cコンパイラーがインストールされていることを確認してください。Free Software Foundation (FSF) の GNU C compiler (GCC) をお勧めします。<br>
