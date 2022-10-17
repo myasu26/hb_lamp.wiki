@@ -269,3 +269,234 @@ yasu@hblamp:~$
 >Perl 5 [オプション] (英語)<br>
 >apxs や dbmmanage などのサポートスクリプト（Perl で書かれています）には Perl 5 インタプリタが必要です（バージョン 5.003 以降で十分です）。<br>
 >configure スクリプトで Perl 5 インタプリタが見つからない場合、該当するサポートスクリプトを使用することはできません。もちろん、Apache httpd のビルドと使用は可能です。
+
+```
+yasu@hblamp:~/httpd-2.4.54$ pwd
+/home/yasu/httpd-2.4.54
+yasu@hblamp:~/httpd-2.4.54$
+
+yasu@hblamp:~/httpd-2.4.54$ sudo ./configure
+
+configure: summary of build options:
+
+    Server Version: 2.4.54
+    Install prefix: /usr/local/apache2
+    C compiler:     gcc
+    CFLAGS:          -g -O2
+    CPPFLAGS:        -DLINUX -D_REENTRANT -D_GNU_SOURCE
+    LDFLAGS:
+    LIBS:
+    C preprocessor: gcc -E
+
+yasu@hblamp:~/httpd-2.4.54$
+
+
+yasu@hblamp:~/httpd-2.4.54$ sudo make
+
+
+/bin/bash /home/yasu/httpd-2.4.54/srclib/apr/libtool --silent --mode=compile gcc -g -O2   -DHAVE_CONFIG_H  -DLINUX -D_REENTRANT -D_GNU_SOURCE   -I/home/yasu/httpd-2.4.54/srclib/apr-util/include -I/home/yasu/httpd-2.4.54/srclib/apr-util/include/private  -I/home/yasu/httpd-2.4.54/srclib/apr/include    -o xml/apr_xml.lo -c xml/apr_xml.c && touch xml/apr_xml.lo
+xml/apr_xml.c:35:10: fatal error: expat.h: No such file or directory
+   35 | #include <expat.h>
+      |          ^~~~~~~~~
+compilation terminated.
+make[3]: *** [/home/yasu/httpd-2.4.54/srclib/apr-util/build/rules.mk:206: xml/apr_xml.lo] Error 1
+make[3]: Leaving directory '/home/yasu/httpd-2.4.54/srclib/apr-util'
+make[2]: *** [/home/yasu/httpd-2.4.54/srclib/apr-util/build/rules.mk:118: all-recursive] Error 1
+make[2]: Leaving directory '/home/yasu/httpd-2.4.54/srclib/apr-util'
+make[1]: *** [/home/yasu/httpd-2.4.54/build/rules.mk:75: all-recursive] Error 1
+make[1]: Leaving directory '/home/yasu/httpd-2.4.54/srclib'
+make: *** [/home/yasu/httpd-2.4.54/build/rules.mk:75: all-recursive] Error 1
+yasu@hblamp:~/httpd-2.4.54$
+
+
+yasu@hblamp:~/httpd-2.4.54$ sudo find / -name expat.h
+yasu@hblamp:~/httpd-2.4.54$
+
+
+yasu@hblamp:~/httpd-2.4.54$ sudo wget https://github.com/libexpat/libexpat/releases/download/R_2_4_9/expat-2.4.9.tar.gz
+
+yasu@hblamp:~/httpd-2.4.54$ sudo tar -zxvf expat-2.4.9.tar.gz
+
+yasu@hblamp:~/httpd-2.4.54/expat-2.4.9$ ./configure
+
+
+Automake flags (can be overridden by user flags):
+  AM_CPPFLAGS: -DXML_ENABLE_VISIBILITY=1
+    AM_CFLAGS: -Wall -Wextra -fexceptions -fno-strict-aliasing -Wmissing-prototypes -Wstrict-prototypes -pedantic -Wduplicated-cond -Wduplicated-branches -Wlogical-op -Wrestrict -Wnull-dereference -Wjump-misses-init -Wdouble-promotion -Wshadow -Wformat=2 -Wno-pedantic-ms-format -Wmisleading-indentation -fvisibility=hidden
+  AM_CXXFLAGS:
+   AM_LDFLAGS: -fno-strict-aliasing
+
+User flags (override Automake flags on conflict):
+     CPPFLAGS:
+       CFLAGS: -g -O2
+     CXXFLAGS:
+      LDFLAGS:
+
+
+
+yasu@hblamp:~/httpd-2.4.54/expat-2.4.9$ sudo make
+mv -f .deps/xmlwf-unixfilemap.Tpo .deps/xmlwf-unixfilemap.Po
+/bin/bash ../libtool  --tag=CC   --mode=link gcc -Wall -Wextra -fexceptions -fno-strict-aliasing -Wmissing-prototypes -Wstrict-prototypes -pedantic -Wduplicated-cond -Wduplicated-branches -Wlogical-op -Wrestrict -Wnull-dereference -Wjump-misses-init -Wdouble-promotion -Wshadow -Wformat=2 -Wno-pedantic-ms-format -Wmisleading-indentation -fvisibility=hidden -g -O2 -fno-strict-aliasing -lm   -o xmlwf xmlwf-xmlwf.o xmlwf-xmlfile.o xmlwf-codepage.o xmlwf-unixfilemap.o ../lib/libexpat.la
+libtool: link: gcc -Wall -Wextra -fexceptions -fno-strict-aliasing -Wmissing-prototypes -Wstrict-prototypes -pedantic -Wduplicated-cond -Wduplicated-branches -Wlogical-op -Wrestrict -Wnull-dereference -Wjump-misses-init -Wdouble-promotion -Wshadow -Wformat=2 -Wno-pedantic-ms-format -Wmisleading-indentation -fvisibility=hidden -g -O2 -fno-strict-aliasing -o .libs/xmlwf xmlwf-xmlwf.o xmlwf-xmlfile.o xmlwf-codepage.o xmlwf-unixfilemap.o  ../lib/.libs/libexpat.so -lm
+make[2]: Leaving directory '/home/yasu/httpd-2.4.54/expat-2.4.9/xmlwf'
+Making all in doc
+make[2]: Entering directory '/home/yasu/httpd-2.4.54/expat-2.4.9/doc'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/home/yasu/httpd-2.4.54/expat-2.4.9/doc'
+make[2]: Entering directory '/home/yasu/httpd-2.4.54/expat-2.4.9'
+make[2]: Leaving directory '/home/yasu/httpd-2.4.54/expat-2.4.9'
+make[1]: Leaving directory '/home/yasu/httpd-2.4.54/expat-2.4.9'
+
+make[1]: Entering directory '/home/yasu/httpd-2.4.54/expat-2.4.9'
+make[2]: Entering directory '/home/yasu/httpd-2.4.54/expat-2.4.9'
+make[2]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/usr/local/lib/cmake/expat-2.4.9'
+ /usr/bin/install -c -m 644 cmake/autotools/expat.cmake '/usr/local/lib/cmake/expat-2.4.9'
+ /usr/bin/mkdir -p '/usr/local/lib/cmake/expat-2.4.9'
+ /usr/bin/install -c -m 644 cmake/autotools/expat-config-version.cmake cmake/autotools/expat-noconfig.cmake cmake/expat-config.cmake '/usr/local/lib/cmake/expat-2.4.9'
+ /usr/bin/mkdir -p '/usr/local/lib/pkgconfig'
+ /usr/bin/install -c -m 644 expat.pc '/usr/local/lib/pkgconfig'
+make[2]: Leaving directory '/home/yasu/httpd-2.4.54/expat-2.4.9'
+make[1]: Leaving directory '/home/yasu/httpd-2.4.54/expat-2.4.9'
+
+
+yasu@hblamp:~/httpd-2.4.54/expat-2.4.9$ sudo make install
+make[2]: Entering directory '/home/yasu/httpd-2.4.54/expat-2.4.9'
+make[2]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/usr/local/lib/cmake/expat-2.4.9'
+ /usr/bin/install -c -m 644 cmake/autotools/expat.cmake '/usr/local/lib/cmake/expat-2.4.9'
+ /usr/bin/mkdir -p '/usr/local/lib/cmake/expat-2.4.9'
+ /usr/bin/install -c -m 644 cmake/autotools/expat-config-version.cmake cmake/autotools/expat-noconfig.cmake cmake/expat-config.cmake '/usr/local/lib/cmake/expat-2.4.9'
+ /usr/bin/mkdir -p '/usr/local/lib/pkgconfig'
+ /usr/bin/install -c -m 644 expat.pc '/usr/local/lib/pkgconfig'
+make[2]: Leaving directory '/home/yasu/httpd-2.4.54/expat-2.4.9'
+make[1]: Leaving directory '/home/yasu/httpd-2.4.54/expat-2.4.9'
+
+
+yasu@hblamp:~/httpd-2.4.54$ sudo make
+/home/yasu/httpd-2.4.54/srclib/apr/libtool --silent --mode=compile gcc  -g -O2      -DLINUX -D_REENTRANT -D_GNU_SOURCE     -I. -I/home/yasu/httpd-2.4.54/os/unix -I/home/yasu/httpd-2.4.54/include -I/home/yasu/httpd-2.4.54/srclib/apr/include -I/home/yasu/httpd-2.4.54/srclib/apr-util/include -I/usr/local/include -I/home/yasu/httpd-2.4.54/modules/aaa -I/home/yasu/httpd-2.4.54/modules/cache -I/home/yasu/httpd-2.4.54/modules/core -I/home/yasu/httpd-2.4.54/modules/database -I/home/yasu/httpd-2.4.54/modules/filters -I/home/yasu/httpd-2.4.54/modules/ldap -I/home/yasu/httpd-2.4.54/modules/loggers -I/home/yasu/httpd-2.4.54/modules/lua -I/home/yasu/httpd-2.4.54/modules/proxy -I/home/yasu/httpd-2.4.54/modules/http2 -I/home/yasu/httpd-2.4.54/modules/session -I/home/yasu/httpd-2.4.54/modules/ssl -I/home/yasu/httpd-2.4.54/modules/test -I/home/yasu/httpd-2.4.54/server -I/home/yasu/httpd-2.4.54/modules/md -I/home/yasu/httpd-2.4.54/modules/arch/unix -I/home/yasu/httpd-2.4.54/modules/dav/main -I/home/yasu/httpd-2.4.54/modules/generators -I/home/yasu/httpd-2.4.54/modules/mappers  -prefer-non-pic -static -c passwd_common.c && touch passwd_common.lo
+/home/yasu/httpd-2.4.54/srclib/apr/libtool --silent --mode=link gcc  -g -O2         -o htpasswd  htpasswd.lo passwd_common.lo       /home/yasu/httpd-2.4.54/srclib/apr-util/libaprutil-1.la /home/yasu/httpd-2.4.54/srclib/apr/libapr-1.la -lcrypt -lpthread -lcrypt
+/usr/bin/ld: /home/yasu/httpd-2.4.54/srclib/apr-util/.libs/libaprutil-1.so: undefined reference to `XML_GetErrorCode'
+/usr/bin/ld: /home/yasu/httpd-2.4.54/srclib/apr-util/.libs/libaprutil-1.so: undefined reference to `XML_SetEntityDeclHandler'
+/usr/bin/ld: /home/yasu/httpd-2.4.54/srclib/apr-util/.libs/libaprutil-1.so: undefined reference to `XML_ParserCreate'
+/usr/bin/ld: /home/yasu/httpd-2.4.54/srclib/apr-util/.libs/libaprutil-1.so: undefined reference to `XML_SetCharacterDataHandler'
+/usr/bin/ld: /home/yasu/httpd-2.4.54/srclib/apr-util/.libs/libaprutil-1.so: undefined reference to `XML_ParserFree'
+/usr/bin/ld: /home/yasu/httpd-2.4.54/srclib/apr-util/.libs/libaprutil-1.so: undefined reference to `XML_SetUserData'
+/usr/bin/ld: /home/yasu/httpd-2.4.54/srclib/apr-util/.libs/libaprutil-1.so: undefined reference to `XML_StopParser'
+/usr/bin/ld: /home/yasu/httpd-2.4.54/srclib/apr-util/.libs/libaprutil-1.so: undefined reference to `XML_Parse'
+/usr/bin/ld: /home/yasu/httpd-2.4.54/srclib/apr-util/.libs/libaprutil-1.so: undefined reference to `XML_ErrorString'
+/usr/bin/ld: /home/yasu/httpd-2.4.54/srclib/apr-util/.libs/libaprutil-1.so: undefined reference to `XML_SetElementHandler'
+collect2: error: ld returned 1 exit status
+make[2]: *** [Makefile:48: htpasswd] Error 1
+make[2]: Leaving directory '/home/yasu/httpd-2.4.54/support'
+make[1]: *** [/home/yasu/httpd-2.4.54/build/rules.mk:75: all-recursive] Error 1
+make[1]: Leaving directory '/home/yasu/httpd-2.4.54/support'
+make: *** [/home/yasu/httpd-2.4.54/build/rules.mk:75: all-recursive] Error 1
+yasu@hblamp:~/httpd-2.4.54$
+
+
+
+
+
+
+yasu@hblamp:~/httpd-2.4.54/expat-2.4.9$ sudo ls /home/yasu/httpd-2.4.54/expat-2.4.9/lib
+ascii.h		  iasciitab.h	      libexpatinternal.la  Makefile.in	winconfig.h  xmlrole.c	 xmltok.c	xmltok.lo
+asciitab.h	  internal.h	      libexpat.la	   nametab.h	xmlparse.c   xmlrole.h	 xmltok.h	xmltok_ns.c
+expat_external.h  latin1tab.h	      Makefile		   siphash.h	xmlparse.lo  xmlrole.lo  xmltok_impl.c	xmltok.o
+expat.h		  libexpat.def.cmake  Makefile.am	   utf8tab.h	xmlparse.o   xmlrole.o	 xmltok_impl.h
+yasu@hblamp:~/httpd-2.4.54/expat-2.4.9$
+
+yasu@hblamp:~$ sudo ln -fs /usr/local/lib/libexpat.so.1 /lib
+yasu@hblamp:~$ sudo ls -l /usr/lib | grep ex
+lrwxrwxrwx  1 root root     28 Oct 17 03:34 libexpat.so.1 -> /usr/local/lib/libexpat.so.1
+yasu@hblamp:~$
+
+yasu@hblamp:~/httpd-2.4.54$ sudo make
+
+
+yasu@hblamp:~/httpd-2.4.54$ sudo ./configure
+
+config.status: executing default commands
+configure: summary of build options:
+
+    Server Version: 2.4.54
+    Install prefix: /usr/local/apache2
+    C compiler:     gcc
+    CFLAGS:          -g -O2
+    CPPFLAGS:        -DLINUX -D_REENTRANT -D_GNU_SOURCE
+    LDFLAGS:
+    LIBS:
+    C preprocessor: gcc -E
+
+yasu@hblamp:~/httpd-2.4.54$
+
+
+
+yasu@hblamp:~/httpd-2.4.54$ sudo make
+Building shared: mod_vhost_alias.la mod_negotiation.la mod_dir.la mod_actions.la mod_speling.la mod_userdir.la mod_alias.la mod_rewrite.la
+make[4]: Entering directory '/home/yasu/httpd-2.4.54/modules/mappers'
+make[4]: Nothing to be done for 'local-shared-build'.
+make[4]: Leaving directory '/home/yasu/httpd-2.4.54/modules/mappers'
+make[3]: Leaving directory '/home/yasu/httpd-2.4.54/modules/mappers'
+make[2]: Leaving directory '/home/yasu/httpd-2.4.54/modules'
+make[2]: Entering directory '/home/yasu/httpd-2.4.54/support'
+make[2]: Leaving directory '/home/yasu/httpd-2.4.54/support'
+
+make[1]: Leaving directory '/home/yasu/httpd-2.4.54'
+yasu@hblamp:~/httpd-2.4.54$
+
+
+yasu@hblamp:~/httpd-2.4.54$ sudo make install
+Installing CGIs
+mkdir /usr/local/apache2/cgi-bin
+Installing header files
+Installing build system files
+Installing man pages and online manual
+mkdir /usr/local/apache2/man
+mkdir /usr/local/apache2/man/man1
+mkdir /usr/local/apache2/man/man8
+mkdir /usr/local/apache2/manual
+make[1]: Leaving directory '/home/yasu/httpd-2.4.54'
+yasu@hblamp:~/httpd-2.4.54$
+
+yasu@hblamp:/usr/local/apache2$ sudo ./bin/httpd -t
+AH00558: httpd: Could not reliably determine the server's fully qualified domain name, using 127.0.1.1. Set the 'ServerName' directive globally to suppress this message
+Syntax OK
+
+yasu@hblamp:/usr/local/apache2$ sudo ./bin/apachectl -t
+AH00558: httpd: Could not reliably determine the server's fully qualified domain name, using 127.0.1.1. Set the 'ServerName' directive globally to suppress this message
+Syntax OK
+yasu@hblamp:/usr/local/apache2$
+
+yasu@hblamp:/usr/local/apache2$ sudo ./bin/apachectl start
+AH00558: httpd: Could not reliably determine the server's fully qualified domain name, using 127.0.1.1. Set the 'ServerName' directive globally to suppress this message
+yasu@hblamp:/usr/local/apache2$
+
+yasu@hblamp:/usr/local/apache2/conf$ diff -u httpd.conf original/httpd.conf
+yasu@hblamp:/usr/local/apache2/conf$ vi httpd.conf
+
+yasu@hblamp:/usr/local/apache2/conf$ diff -u httpd.conf original/httpd.conf
+--- httpd.conf	2022-10-17 03:56:35.892398287 +0000
++++ original/httpd.conf	2022-10-17 03:44:31.672031277 +0000
+@@ -191,7 +191,6 @@
+ # If your host doesn't have a registered DNS name, enter its IP address here.
+ #
+ #ServerName www.example.com:80
+-ServerName www.hblamp.com:80
+
+ #
+ # Deny access to the entirety of your server's filesystem. You must
+yasu@hblamp:/usr/local/apache2/conf$
+
+yasu@hblamp:/usr/local/apache2$ sudo ./bin/apachectl start
+httpd (pid 52968) already running
+yasu@hblamp:/usr/local/apache2$
+
+yasu@hblamp:/usr/local/apache2$ sudo ps auxww | grep httpd
+root       52968  0.0  0.0   6028  3872 ?        Ss   03:52   0:00 /usr/local/apache2/bin/httpd -k start
+daemon     52969  0.0  0.1 752044  4188 ?        Sl   03:52   0:00 /usr/local/apache2/bin/httpd -k start
+daemon     52970  0.0  0.1 752044  4188 ?        Sl   03:52   0:00 /usr/local/apache2/bin/httpd -k start
+daemon     52971  0.0  0.1 752044  4180 ?        Sl   03:52   0:00 /usr/local/apache2/bin/httpd -k start
+yasu       53097  0.0  0.0   6476  2308 pts/0    S+   03:57   0:00 grep --color=auto httpd
+yasu@hblamp:/usr/local/apache2$
+```
