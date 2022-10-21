@@ -503,3 +503,272 @@ yasu@hblamp:/usr/local/apache2$
 
 ![スクリーンショット 2022-10-17 12 58 14](https://user-images.githubusercontent.com/2076892/196095203-bcff563d-5f4a-46dd-ba8d-8e1c9e76e633.png)
 
+
+
+```
+yasu@hblamp:~$ sudo wget  https://www.openssl.org/source/openssl-3.0.5.tar.gz
+
+yasu@hblamp:~$ sudo wget https://www.openssl.org/source/openssl-3.0.5.tar.gz.asc
+
+
+yasu@hblamp:~$ sudo gpg --verify openssl-3.0.5.tar.gz.asc openssl-3.0.5.tar.gz
+gpg: Signature made Tue 05 Jul 2022 08:57:31 AM UTC
+gpg:                using RSA key 7953AC1FBC3DC8B3B292393ED5E9E43F7DF9EE8C
+gpg:                issuer "levitte@openssl.org"
+gpg: Can't check signature: No public key
+yasu@hblamp:~
+
+yasu@hblamp:~$ sudo gpg --keyserver pgpkeys.mit.edu --recv-key 7953AC1FBC3DC8B3B292393ED5E9E43F7DF9EE8C
+
+gpg: key D5E9E43F7DF9EE8C: public key "Richard Levitte <richard@levitte.org>" imported
+gpg: Total number processed: 1
+gpg:               imported: 1
+yasu@hblamp:~$ sudo gpg --verify openssl-3.0.5.tar.gz.asc openssl-3.0.5.tar.gz
+gpg: Signature made Tue 05 Jul 2022 08:57:31 AM UTC
+gpg:                using RSA key 7953AC1FBC3DC8B3B292393ED5E9E43F7DF9EE8C
+gpg:                issuer "levitte@openssl.org"
+gpg: Good signature from "Richard Levitte <richard@levitte.org>" [unknown]
+gpg:                 aka "Richard Levitte <levitte@lp.se>" [unknown]
+gpg:                 aka "Richard Levitte <levitte@openssl.org>" [unknown]
+gpg:                 aka "Richard Levitte <richard@openssl.com>" [unknown]
+gpg:                 aka "Richard Levitte <richard@opensslfoundation.com>" [unknown]
+gpg:                 aka "Richard Levitte <richard@opensslfoundation.org>" [unknown]
+gpg: WARNING: This key is not certified with a trusted signature!
+gpg:          There is no indication that the signature belongs to the owner.
+Primary key fingerprint: 7953 AC1F BC3D C8B3 B292  393E D5E9 E43F 7DF9 EE8C
+yasu@hblamp:~$
+
+
+
+
+yasu@hblamp:~/openssl-3.0.5$ sudo tar -zxvf openssl-3.0.5.tar.gz
+
+yasu@hblamp:~/openssl-3.0.5$ sudo ./configure
+sudo: ./configure: command not found
+yasu@hblamp:~/openssl-3.0.5$ sudo ./config
+Configuring OpenSSL version 3.0.5 for target linux-x86_64
+Using os-specific seed configuration
+Created configdata.pm
+Running configdata.pm
+Created Makefile.in
+Created Makefile
+Created include/openssl/configuration.h
+
+**********************************************************************
+***                                                                ***
+***   OpenSSL has been successfully configured                     ***
+***                                                                ***
+***   If you encounter a problem while building, please open an    ***
+***   issue on GitHub <https://github.com/openssl/openssl/issues>  ***
+***   and include the output from the following command:           ***
+***                                                                ***
+***       perl configdata.pm --dump                                ***
+***                                                                ***
+***   (If you are new to OpenSSL, you might want to consult the    ***
+***   'Troubleshooting' section in the INSTALL.md file first)      ***
+***                                                                ***
+**********************************************************************
+yasu@hblamp:~/openssl-3.0.5$
+
+yasu@hblamp:~/openssl-3.0.5$ sudo make
+
+yasu@hblamp:~/openssl-3.0.5$ sudo make install
+
+
+
+yasu@hblamp:~/httpd-2.4.54$ sudo  /usr/local/apache2/bin/httpd -l
+Compiled in modules:
+  core.c
+  mod_so.c
+  http_core.c
+  event.c
+yasu@hblamp:~/httpd-2.4.54$
+
+
+ServerName localhost:80
+
+yasu@hblamp:~/httpd-2.4.54$ /usr/local/apache2/bin/httpd -M
+Loaded Modules:
+ core_module (static)
+ so_module (static)
+ http_module (static)
+ mpm_event_module (static)
+ authn_file_module (shared)
+ authn_core_module (shared)
+ authz_host_module (shared)
+ authz_groupfile_module (shared)
+ authz_user_module (shared)
+ authz_core_module (shared)
+ access_compat_module (shared)
+ auth_basic_module (shared)
+ reqtimeout_module (shared)
+ filter_module (shared)
+ mime_module (shared)
+ log_config_module (shared)
+ env_module (shared)
+ headers_module (shared)
+ setenvif_module (shared)
+ version_module (shared)
+ unixd_module (shared)
+ status_module (shared)
+ autoindex_module (shared)
+ dir_module (shared)
+ alias_module (shared)
+yasu@hblamp:~/httpd-2.4.54$
+
+
+yasu@hblamp:~/httpd-2.4.54$ sudo ./configure --with-included-apr --enable-ssl --with-ssl=/usr/local/ssl --enable-mods-shared=all
+
+./configure --with-included-apr --enable-ssl --with-ssl=/usr/local/bin/openssl --enable-mods-shared=all -with-pcre=/usr/local/bin/pcre2-config CPPFLAGS="-I/usr/local/expat/include" LDFLAGS="-L/usr/local/expat/lib"
+
+
+LoadModule ssl_module modules/mod_ssl.so
+LoadModule socache_shmcb_module modules/mod_socache_shmcb.so
+
+
+./configure --with-included-apr --enable-mods-shared=all -with-pcre=/usr/local/pcre/bin/pcre2-config CPPFLAGS="-I/usr/local/expat/include" LDFLAGS="-L/usr/local/expat/lib"
+
+
+[root@localhost ~]# ls /usr/local/apache2/conf/extra/
+httpd-autoindex.conf  httpd-info.conf       httpd-mpm.conf                 httpd-userdir.conf
+httpd-dav.conf        httpd-languages.conf  httpd-multilang-errordoc.conf  httpd-vhosts.conf
+httpd-default.conf    httpd-manual.conf     httpd-ssl.conf                 proxy-html.conf
+[root@localhost ~]#
+
+
+
+/usr/local/bin/openssl --with-pcre=/root/pcre2-10.39/pcre-config
+
+--with-pcre=/root/pcre2-10.39/pcre-config
+
+configure: summary of build options:
+
+    Server Version: 2.4.54
+    Install prefix: /usr/local/apache2
+    C compiler:     gcc
+    CFLAGS:          -g -O2
+    CPPFLAGS:        -DLINUX -D_REENTRANT -D_GNU_SOURCE
+    LDFLAGS:
+    LIBS:
+    C preprocessor: gcc -E
+
+root@hblamp:/home/yasu/httpd-2.4.54#
+
+yasu@hblamp:~/httpd-2.4.54$
+
+yasu@hblamp:~/httpd-2.4.54$ sudo make clean
+yasu@hblamp:~/httpd-2.4.54$ sudo make
+apache2/modules -module -avoid-version  mod_rewrite.lo
+ar: `u' modifier ignored since `D' is the default (see `U')
+make[4]: Leaving directory '/home/yasu/httpd-2.4.54/modules/mappers'
+make[3]: Leaving directory '/home/yasu/httpd-2.4.54/modules/mappers'
+make[2]: Leaving directory '/home/yasu/httpd-2.4.54/modules'
+make[2]: Entering directory '/home/yasu/httpd-2.4.54/support'
+make[2]: Leaving directory '/home/yasu/httpd-2.4.54/support'
+
+make[1]: Leaving directory '/home/yasu/httpd-2.4.54'
+yasu@hblamp:~/httpd-2.4.54$
+
+
+
+yasu@hblamp:~/httpd-2.4.54$ sudo make install
+Installing configuration files
+[PRESERVING EXISTING HTDOCS SUBDIR: /usr/local/apache2/htdocs]
+[PRESERVING EXISTING ERROR SUBDIR: /usr/local/apache2/error]
+[PRESERVING EXISTING ICONS SUBDIR: /usr/local/apache2/icons]
+[PRESERVING EXISTING CGI SUBDIR: /usr/local/apache2/cgi-bin]
+Installing header files
+Installing build system files
+Installing man pages and online manual
+make[1]: Leaving directory '/home/yasu/httpd-2.4.54'
+root@hblamp:/home/yasu/httpd-2.4.54#
+
+
+yasu@hblamp:/usr/local/ssl$ sudo openssl version
+OpenSSL 3.0.5 5 Jul 2022 (Library: OpenSSL 3.0.2 15 Mar 2022)
+yasu@hblamp:/usr/local/ssl$
+
+
+yasu@hblamp:/usr/local/ssl/certs$ sudo openssl genrsa -aes128 -out server.key 2048
+yasu@hblamp:/usr/local/ssl/certs$ sudo openssl req -new -key server.key -sha256 -out server.csr
+yasu@hblamp:/usr/local/ssl/certs$ sudo openssl x509 -in server.csr -days 365 -req -signkey server.key -sha256 -out server.crt
+
+yasu@hblamp:/usr/local/ssl/certs$ sudo cp -a server.key ../private/
+
+
+
+yasu@hblamp:~$ ls /usr/local/apache2/modules/ | grep ssl
+mod_ssl.so
+yasu@hblamp:~
+
+
+yasu@hblamp:~$ ls /usr/local/ssl/private/
+server.key
+yasu@hblamp:~$ ls /usr/local/ssl/carts
+ls: cannot access '/usr/local/ssl/carts': No such file or directory
+yasu@hblamp:~$ ls /usr/local/ssl/
+certs  ct_log_list.cnf  ct_log_list.cnf.dist  misc  openssl.cnf  openssl.cnf.dist  private
+yasu@hblamp:~$ ls /usr/local/ssl/certs
+server.crt  server.csr  server.key
+yasu@hblamp:~$
+
+
+
+sudo ./configure --with-included-apr --enable-ssl --with-ssl=/usr/local/bin/openssl --enable-mods-shared=all -with-pcre=/usr/local/bin/pcre2-config
+  460  sudo make -j2
+  461  sudo make install
+  
+  
+
+
+
+yasu@hblamp:~$ ls /usr/local/ssl/private/
+server.key
+yasu@hblamp:~$ ls /usr/local/ssl/
+certs  ct_log_list.cnf  ct_log_list.cnf.dist  misc  openssl.cnf  openssl.cnf.dist  private
+yasu@hblamp:~$ ls /usr/local/ssl/certs
+server.crt  server.csr  server.key
+yasu@hblamp:~$
+
+
+sudo vi /usr/local/apache2/conf/httpd.conf
+sudo vi /usr/local/apache2/conf/extra/httpd-ssl.conf
+
+sudo /usr/local/apache2/bin/apachectl configtest
+
+yasu@hblamp:~$ sudo /usr/local/apache2/bin/apachectl start
+Apache/2.4.54 mod_ssl (Pass Phrase Dialog)
+Some of your private key files are encrypted for security reasons.
+In order to read them you have to provide the pass phrases.
+
+Private key www.example.com:443:0 (/usr/local/ssl/private/server.key)
+Enter pass phrase:
+
+OK: Pass Phrase Dialog successful.
+yasu@hblamp:~$
+
+yasu@hblamp:~$ sudo ps auxww | grep http
+root        1262  0.0  0.2  12932  8724 ?        Ss   06:17   0:00 /usr/local/apache2/bin/httpd -k start
+daemon      1263  0.0  0.1 758948  5992 ?        Sl   06:17   0:00 /usr/local/apache2/bin/httpd -k start
+daemon      1264  0.0  0.1 758948  5992 ?        Sl   06:17   0:00 /usr/local/apache2/bin/httpd -k start
+daemon      1265  0.0  0.1 758948  5992 ?        Sl   06:17   0:00 /usr/local/apache2/bin/httpd -k start
+yasu        1348  0.0  0.0   6476  2256 pts/0    S+   06:18   0:00 grep --color=auto http
+yasu@hblamp:~$
+
+yasu@hblamp:~$ !518
+sudo /usr/local/apache2/bin/apachectl -l
+[sudo] password for yasu:
+Compiled in modules:
+  core.c
+  mod_so.c
+  http_core.c
+  event.c
+yasu@hblamp:~$ !520
+sudo /usr/local/apache2/bin/apachectl -M | grep ssl
+ ssl_module (shared)
+yasu@hblamp:~$
+```
+![スクリーンショット 2022-10-21 15 19 13](https://user-images.githubusercontent.com/2076892/197126577-2fbc8a5d-0f4e-407d-a8b8-e4a3cbcd8564.png)
+
+
+
