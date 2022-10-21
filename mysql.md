@@ -1,1 +1,2 @@
-(https://mariadb.com/kb/en/installing-mariadb-binary-tarballs/)
+https://mariadb.com/kb/en/installing-mariadb-binary-tarballs/
+
