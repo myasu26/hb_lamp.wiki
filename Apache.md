@@ -6,8 +6,6 @@ yasu@hblamp:~$ sudo wget https://dlcdn.apache.org/httpd/httpd-2.4.54.tar.gz
 
 yasu@hblamp:~$ wget https://downloads.apache.org/httpd/httpd-2.4.54.tar.gz.asc
 
-yasu@hblamp:~$ sudo gpg --verify httpd-2.4.54.tar.gz.asc httpd-2.4.54.tar.gz
-
 yasu@hblamp:~$ sudo gpg --keyserver pgpkeys.mit.edu --recv-key 26F51EF9A82F4ACB43F1903ED377C9E7D1944C66
 
 yasu@hblamp:~$ sudo gpg --verify httpd-2.4.54.tar.gz.asc httpd-2.4.54.tar.gz
