@@ -4,8 +4,7 @@
 > * 仮想マシン(Ubuntu 22.04.1 LTS)  
 > * Apache httpd-2.4.54
 > * MySQL 8.0.31
-> * PHP 7.4.13  
-> * WordPress 5.5.3
+> * PHP 8.1.11  
 
 ```
 2022/10/14  
