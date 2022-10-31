@@ -569,5 +569,50 @@ mysql       1794 26.3  9.9 1294004 395800 ?      Sl   03:20   0:03 /usr/local/bi
 yasu        1846  0.0  0.0   6476  2432 pts/0    S+   03:20   0:00 grep --color=auto mysql
 yasu@hblamp:/usr/local/mysql-8.0.31/bld$
 
+yasu@hblamp:/usr/local/mysql-8.0.31/bld$ sudo service mysql start
+yasu@hblamp:/usr/local/mysql-8.0.31/bld$ sudo ps auxww | grep mysql
+root        1710  0.0  0.0   2888  1856 ?        S    03:20   0:00 /bin/sh /usr/local/bin/mysqld_safe --datadir=/usr/local/data --pid-file=/usr/local/data/hblamp.pid
+mysql       1794 26.3  9.9 1294004 395800 ?      Sl   03:20   0:03 /usr/local/bin/mysqld --basedir=/usr/local --datadir=/usr/local/data --plugin-dir=/usr/local/lib/plugin --user=mysql --log-error=hblamp.err --pid-file=/usr/local/data/hblamp.pid
+yasu        1846  0.0  0.0   6476  2432 pts/0    S+   03:20   0:00 grep --color=auto mysql
+yasu@hblamp:/usr/local/mysql-8.0.31/bld$
 
+
+yasu@hblamp:/usr/local/mysql-8.0.31/bld$ sudo ps auxww | grep mysql
+root        1377  0.0  0.0   2888  1860 ?        S    03:45   0:00 /bin/sh /usr/local/bin/mysqld_safe --datadir=/usr/local/data --pid-file=/usr/local/data/hblamp.pid
+mysql       1463  1.9  9.9 1295176 395076 ?      Sl   03:45   0:05 /usr/local/bin/mysqld --basedir=/usr/local --datadir=/usr/local/data --plugin-dir=/usr/local/lib/plugin --user=mysql --log-error=hblamp.err --pid-file=/usr/local/data/hblamp.pid
+yasu        1544  0.0  0.0   6476  2280 pts/0    S+   03:50   0:00 grep --color=auto mysql
+yasu@hblamp:/usr/local/mysql-8.0.31/bld$
+
+
+yasu@hblamp:/usr/local/mysql-8.0.31/bld$ sudo bin/mysqladmin version
+bin/mysqladmin  Ver 8.0.31 for Linux on x86_64 (Source distribution)
+Copyright (c) 2000, 2022, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Server version		8.0.31
+Protocol version	10
+Connection		Localhost via UNIX socket
+UNIX socket		/tmp/mysql.sock
+Uptime:			56 sec
+
+Threads: 2  Questions: 6  Slow queries: 0  Opens: 136  Flush tables: 3  Open tables: 55  Queries per second avg: 0.107
+yasu@hblamp:/usr/local/mysql-8.0.31/bld$
+
+
+
+mysql> SHOW DATABASES;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| mysql              |
+| performance_schema |
+| sys                |
++--------------------+
+4 rows in set (0.03 sec)
+
+mysql>
 ```
