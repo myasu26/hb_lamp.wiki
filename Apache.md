@@ -46,8 +46,6 @@ yasu@hblamp:~$ sudo tar -zxvf pcre2-10.39.tar.gz
 
 yasu@hblamp:~$ cd pcre2-10.39
 
-yasu@hblamp:~/pcre2-10.39$
-
 yasu@hblamp:~/pcre2-10.39$ sudo apt update
 
 yasu@hblamp:~/pcre2-10.39$ sudo apt -y install make
