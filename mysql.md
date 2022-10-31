@@ -25,7 +25,7 @@ sudo cmake ../mysql-src
 
 yasu@hblamp:/usr/local/mysql-8.0.31/mysql-src$ sudo cmake -DDOWNLOAD_BOOST=1 -DWITH_BOOST=/usr/local/src/ ..
 ```
-[2.10.1 データディレクトリの初期化](https://dev.mysql.com/doc/refman/8.0/ja/data-directory-initialization.html)
+データディレクトリの初期化
 ```
 sudo bin/mysqld --defaults-file=/usr/local/mysql-8.0.31/bld/my.cnf --initialize-insecure --user=mysql
 ```
